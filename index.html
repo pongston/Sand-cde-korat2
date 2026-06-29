@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sand Calculator Daily Report</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+min-height:100vh;
+font-family:'Segoe UI',sans-serif;
+color:white;
+}
+
+.title{
+font-size:34px;
+font-weight:bold;
+text-align:center;
+margin-bottom:5px;
+}
+
+.subtitle{
+text-align:center;
+color:#9ca3af;
+margin-bottom:30px;
+}
+
+.glass{
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(15px);
+
+border-radius:20px;
+
+padding:25px;
+
+box-shadow:0 10px 40px rgba(0,0,0,.4);
+
+margin-bottom:25px;
+
+}
+
+.form-control{
+
+background:#1f2937;
+
+border:none;
+
+color:#fff;
+
+height:52px;
+
+font-size:18px;
+
+}
+
+.form-control:focus{
+
+background:#111827;
+
+color:#fff;
+
+box-shadow:none;
+
+border:1px solid #3b82f6;
+
+}
+
+label{
+
+font-weight:600;
+
+margin-bottom:8px;
+
+}
+
+.result{
+
+background:#111827;
+
+padding:15px;
+
+border-radius:15px;
+
+font-size:22px;
+
+font-weight:bold;
+
+color:#22c55e;
+
+text-align:center;
+
+}
+
+.btn{
+
+height:55px;
+
+font-size:18px;
+
+border-radius:15px;
+
+}
+
+.table{
+
+color:white;
+
+}
+
+.table td{
+
+vertical-align:middle;
+
+}
+
+.card-header{
+
+font-size:20px;
+
+font-weight:bold;
+
+}
+
+footer{
+h2{
+
+font-weight:bold;
+
+}
+
+.glass:hover{
+
+transform:translateY(-5px);
+
+transition:.3s;
+
+}
+
+.btn:hover{
+
+transform:scale(1.03);
+
+}
+
+text-align:center;
+
+padding:30px;
+
+color:#94a3b8;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container py-4">
+
+<div class="title">
+
+<i class="bi bi-calculator-fill"></i>
+
+Sand Calculator
+
+</div>
+
+<div class="subtitle">
+
+Daily Material Report
+
+</div>
+
+<!-- Production -->
+
+<div class="glass">
+
+<h4 class="mb-4">
+
+<i class="bi bi-box-seam"></i>
+
+ข้อมูลการผลิต
+
+</h4>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<label>
+
+ยอดผลิตระหว่างวัน (CU.M)
+
+</label>
+
+<input
+type="number"
+step="0.001"
+id="production"
+class="form-control">
+
+</div>
+
+<div class="col-md-6">
+
+<label>
+
+Sand Con CDE (%)
+
+</label>
+
+<input
+type="number"
+step="0.001"
+id="cde"
+class="form-control">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Mix Design -->
+
+<div class="glass">
+
+<h4 class="mb-4">
+
+<i class="bi bi-layers-fill"></i>
+
+ยอดเบิก Mix Design (C)
+
+</h4>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<label>
+
+Sand SUB
+
+</label>
+
+<input
+type="number"
+step="0.001"
+id="mixSub"
+class="form-control">
+
+</div>
+
+<div class="col-md-6">
+
+<label>
+
+Sand Con
+
+</label>
+
+<input
+type="number"
+step="0.001"
+id="mixCon"
+class="form-control">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Print Out -->
+
+<div class="glass">
+
+<h4 class="mb-4">
+
+<i class="bi bi-printer-fill"></i>
+
+ยอดเบิกใช้จาก Print Out
+
+</h4>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<label>
+
+Sand SUB
+
+</label>
+
+<input
+type="number"
+step="0.001"
+id="printSub"
+class="form-control">
+
+</div>
+
+<div class="col-md-6">
+
+<label>
+
+Sand Con
+
+</label>
+
+<input
+type="number"
+step="0.001"
+id="printCon"
+class="form-control">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Water -->
+
+<div class="glass">
+
+<h4 class="mb-4">
+
+<i class="bi bi-droplet-half"></i>
+
+Water
+
+</h4>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<label>
+
+Water (C)
+
+</label>
+
+<input
+type="number"
+step="0.001"
+id="waterMix"
+class="form-control">
+
+</div>
+
+<div class="col-md-6">
+
+<label>
+
+Water Print Out
+
+</label>
+
+<input
+type="number"
+step="0.001"
+id="waterPrint"
+class="form-control">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Buttons -->
+
+<div class="d-grid gap-3">
+
+<button
+class="btn btn-primary btn-lg"
+onclick="calculate()">
+
+<i class="bi bi-calculator"></i>
+
+คำนวณ
+
+</button>
+
+<button
+class="btn btn-warning btn-lg"
+onclick="resetData()">
+
+<i class="bi bi-arrow-clockwise"></i>
+
+Reset
+
+</button>
+
+<button
+class="btn btn-success btn-lg"
+onclick="window.print()">
+<button
+class="btn btn-success btn-lg"
+onclick="exportCSV()">
+
+Export Excel
+
+</button>
+
+<i class="bi bi-printer"></i>
+
+Print Report
+
+<!-- ===========================
+     RESULT
+=========================== -->
+
+<div class="glass mt-4">
+
+    <h4 class="mb-4">
+        <i class="bi bi-clipboard-data-fill"></i>
+        ผลการคำนวณ
+    </h4>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+
+            <label>Sand SUB</label>
+
+            <div class="result" id="resultSub">
+                0.000
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <label>Sand Con</label>
+
+            <div class="result" id="resultCon">
+                0.000
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <label>Water ปรับปรุง</label>
+
+            <div class="result" id="resultWater">
+                0.000
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ===========================
+     DAILY REPORT
+=========================== -->
+
+<div class="glass mt-4">
+
+<h4 class="mb-4">
+
+<i class="bi bi-table"></i>
+
+<div class="row mt-4">
+
+<div class="col-md-4 mb-3">
+
+<div class="glass text-center">
+
+<h6>Sand SUB</h6>
+
+<h2 id="cardSub" class="text-warning">
+0.000
+</h2>
+
+<small>CU.M</small>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<div class="glass text-center">
+
+<h6>Sand Con</h6>
+
+<h2 id="cardCon" class="text-success">
+0.000
+</h2>
+
+<small>Ton</small>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<div class="glass text-center">
+
+<h6>Water</h6>
+
+<h2 id="cardWater" class="text-info">
+0.000
+</h2>
+
+<small>KG</small>
+
+</div>
+
+</div>
+
+</div>
+
+สรุปรายงานการใช้ประจำวัน
+
+</h4>
+
+<div class="table-responsive">
+
+<table class="table table-dark table-hover align-middle">
+
+<thead>
+
+<tr>
+
+<th width="60%">รายการ</th>
+
+<th class="text-end">ผลลัพธ์</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>ยอดผลิตระหว่างวัน</td>
+
+<td class="text-end" id="rProduction">
+0.000
+</td>
+
+</tr>
+
+<tr>
+
+<td>Mix Design Sand SUB</td>
+
+<td class="text-end" id="rMixSub">
+0.000
+</td>
+
+</tr>
+
+<tr>
+
+<td>Mix Design Sand Con</td>
+
+<td class="text-end" id="rMixCon">
+0.000
+</td>
+
+</tr>
+
+<tr>
+
+<td>Print Out Sand SUB</td>
+
+<td class="text-end" id="rPrintSub">
+0.000
+</td>
+
+</tr>
+
+<tr>
+
+<td>Print Out Sand Con</td>
+
+<td class="text-end" id="rPrintCon">
+0.000
+</td>
+
+</tr>
+
+<tr class="table-success">
+
+<td>
+
+<strong>Sand SUB</strong>
+
+</td>
+
+<td class="text-end">
+
+<strong id="rSub">
+
+0.000
+
+</strong>
+
+</td>
+
+</tr>
+
+<tr class="table-success">
+
+<td>
+
+<strong>Sand Con</strong>
+
+</td>
+
+<td class="text-end">
+
+<strong id="rCon">
+
+0.000
+
+</strong>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Water (C)</td>
+
+<td class="text-end" id="rWaterMix">
+0.000
+</td>
+
+</tr>
+
+<tr>
+
+<td>Water Print Out</td>
+
+<td class="text-end" id="rWaterPrint">
+0.000
+</td>
+
+</tr>
+
+<tr class="table-info">
+
+<td>
+
+<strong>Water ปรับปรุง</strong>
+
+</td>
+
+<td class="text-end">
+
+<strong id="rWater">
+
+0.000
+
+</strong>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<footer>
+
+Sand Calculator Daily Report © 2026
+
+</footer>
+
+<script>
+
+function num(id){
+
+return parseFloat(document.getElementById(id).value)||0;
+
+}
+
+function show(id,val){
+
+document.getElementById(id).innerHTML=val.toFixed(3);
+
+}
+/* ===========================
+   CALCULATE
+=========================== */
+
+function calculate(){
+
+    const production = num("production");
+    const cde = num("cde");
+
+    const mixSub = num("mixSub");
+    const mixCon = num("mixCon");
+
+    const printSub = num("printSub");
+    const printCon = num("printCon");
+
+    const waterMix = num("waterMix");
+    const waterPrint = num("waterPrint");
+
+    // สูตรคำนวณ
+
+    const sandSub = mixSub - printSub;
+
+    const sandCon = printCon * (cde/100);
+
+    const water = waterMix - waterPrint;
+
+   // แสดงผล
+
+    show("resultSub",sandSub);
+    show("resultCon",sandCon);
+    show("resultWater",water);
+    show("cardSub",sandSub);
+    show("cardCon",sandCon);
+    show("cardWater",water);
+    // ตารางสรุปรายงาน
+
+    show("rProduction",production);
+
+    show("rMixSub",mixSub);
+
+    show("rMixCon",mixCon);
+
+    show("rPrintSub",printSub);
+
+    show("rPrintCon",printCon);
+
+    show("rSub",sandSub);
+
+    show("rCon",sandCon);
+
+    show("rWaterMix",waterMix);
+
+    show("rWaterPrint",waterPrint);
+
+    show("rWater",water);
+
+    saveData();
+
+}
+
+
+/* ===========================
+   SAVE LOCAL STORAGE
+=========================== */
+
+function saveData(){
+
+const ids=[
+
+"production",
+
+"cde",
+
+"mixSub",
+
+"mixCon",
+
+"printSub",
+
+"printCon",
+
+"waterMix",
+
+"waterPrint"
+
+];
+
+ids.forEach(id=>{
+
+localStorage.setItem(id,
+
+document.getElementById(id).value);
+
+});
+
+}
+
+
+/* ===========================
+   LOAD DATA
+=========================== */
+
+function loadData(){
+
+const ids=[
+
+"production",
+
+"cde",
+
+"mixSub",
+
+"mixCon",
+
+"printSub",
+
+"printCon",
+
+"waterMix",
+
+"waterPrint"
+
+];
+
+ids.forEach(id=>{
+
+let value=localStorage.getItem(id);
+
+if(value!==null){
+
+document.getElementById(id).value=value;
+
+}
+
+});
+
+calculate();
+
+}
+
+
+/* ===========================
+   RESET
+=========================== */
+
+function resetData(){
+
+if(!confirm("ล้างข้อมูลทั้งหมด ?")) return;
+
+const ids=[
+
+"production",
+
+"cde",
+
+"mixSub",
+
+"mixCon",
+
+"printSub",
+
+"printCon",
+
+"waterMix",
+
+"waterPrint"
+
+];
+
+ids.forEach(id=>{
+
+document.getElementById(id).value="";
+
+localStorage.removeItem(id);
+
+});
+
+calculate();
+
+}
+
+
+/* ===========================
+   AUTO CALCULATE
+=========================== */
+
+document.querySelectorAll("input").forEach(input=>{
+
+input.addEventListener("input",calculate);
+
+});
+
+function updateClock(){
+
+const d=new Date();
+
+document.getElementById("today").innerHTML=
+d.toLocaleDateString("th-TH")+" "+
+d.toLocaleTimeString("th-TH");
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+window.onload=loadData;
+window.onload=loadData;
+
+</script>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
